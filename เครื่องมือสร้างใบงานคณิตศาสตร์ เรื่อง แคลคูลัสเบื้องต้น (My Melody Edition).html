@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/NEO50A/Downloads/calculus_mymelody_worksheet.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง แคลคูลัสเบื้องต้น (My Melody Edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง แคลคูลัสเบื้องต้น (My Melody Edition)_files/css2" rel="stylesheet">
+<script src="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง แคลคูลัสเบื้องต้น (My Melody Edition)_files/html2canvas.min.js.download"></script>
+<style>
+:root {
+  /* ธีม 1: My Melody Classic Pink (ค่าเริ่มต้น) */
+  --primary: #ff69b4;
+  --dark: #d81b60;
+  --secondary: #ffb6c1;
+  --accent: #ffd54f;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --paper1: #fff0f5;
+  --paper2: #ffe4e1;
+  --border: #f8bbd0;
+  --card: #fce4ec;
+  --ink: #4a2535;
+  --muted: #8c5a6d;
+  --bg-grad: radial-gradient(circle at top left, #ffd1dc 0%, #fff5f8 45%, #ffe4ec 100%);
+}
+[data-theme="2"] {
+  /* ธีม 2: Strawberry Milk */
+  --primary: #f43f5e;
+  --dark: #be123c;
+  --secondary: #fda4af;
+  --accent: #fbbf24;
+  --paper1: #fff1f2;
+  --paper2: #ffe4e6;
+  --border: #fecdd3;
+  --card: #ffe4e6;
+  --bg-grad: radial-gradient(circle at top left, #ffe4e6 0%, #fff1f2 45%, #fecdd3 100%);
+}
+[data-theme="3"] {
+  /* ธีม 3: Pastel Lavender (Kuromi & Melody) */
+  --primary: #a855f7;
+  --dark: #6b21a8;
+  --secondary: #d8b4fe;
+  --accent: #f472b6;
+  --paper1: #faf5ff;
+  --paper2: #f3e8ff;
+  --border: #e9d5ff;
+  --card: #f3e8ff;
+  --bg-grad: radial-gradient(circle at top left, #f3e8ff 0%, #faf5ff 45%, #fce7f3 100%);
+}
+[data-theme="4"] {
+  /* ธีม 4: Sweet Peach & Cream */
+  --primary: #fb7185;
+  --dark: #e11d48;
+  --secondary: #fdba74;
+  --accent: #fcd34d;
+  --paper1: #fff7ed;
+  --paper2: #fff1f2;
+  --border: #fed7aa;
+  --card: #ffedd5;
+  --bg-grad: radial-gradient(circle at top left, #ffedd5 0%, #fff7ed 45%, #ffe4e6 100%);
+}
+[data-theme="5"] {
+  /* ธีม 5: Mint Ribbon */
+  --primary: #10b981;
+  --dark: #047857;
+  --secondary: #6ee7b7;
+  --accent: #f472b6;
+  --paper1: #ecfdf5;
+  --paper2: #f0fdf4;
+  --border: #a7f3d0;
+  --card: #d1fae5;
+  --bg-grad: radial-gradient(circle at top left, #d1fae5 0%, #ecfdf5 45%, #fce7f3 100%);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg-grad);
+  background-image: 
+    radial-gradient(#ff8da1 1.5px, transparent 1.5px),
+    radial-gradient(#ffb6c1 1.5px, #fff5f8 1.5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+  min-height: 100vh;
+  font-family: 'Kanit', sans-serif;
+  color: var(--ink);
+}
+
+.app {
+  max-width: 1440px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Control Panel - My Melody Style */
+.panel {
+  position: sticky;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 2.5px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 20px 45px -15px rgba(216, 27, 96, 0.18);
+  padding: 24px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--paper1);
+  color: var(--dark);
+  border: 1.5px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.panel h1 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--dark);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 16px;
+}
+
+.divider {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--border) 0, var(--border) 6px, transparent 6px, transparent 10px);
+  margin: 14px 0;
+}
+
+.field { margin: 12px 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+
+.field select,
+.field input[type="number"],
+.field input[type="text"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  font: 400 14px 'Kanit', sans-serif;
+  background: #ffffff;
+  color: var(--ink);
+  transition: all 0.2s ease;
+}
+
+.field select:focus,
+.field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+/* Theme Selector */
+.theme-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.theme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 7px 3px;
+  background: white;
+  cursor: pointer;
+  font: 400 11px 'Kanit', sans-serif;
+  color: var(--muted);
+  transition: all 0.15s ease;
+}
+.theme-btn .dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.8);
+}
+.theme-btn.active {
+  border-color: var(--primary);
+  background: var(--paper1);
+  color: var(--dark);
+  font-weight: 600;
+  transform: translateY(-1px);
+}
+
+/* Action Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 18px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 16px;
+  padding: 11px 12px;
+  color: white;
+  font: 500 14px 'Kanit', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -4px rgba(216, 27, 96, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-full { grid-column: 1 / -1; }
+.generate { background: linear-gradient(135deg, var(--primary), var(--dark)); }
+.answers { background: linear-gradient(135deg, #10b981, #059669); }
+.print { background: linear-gradient(135deg, #ec4899, #be185d); }
+.jpg { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+.note {
+  background: var(--paper1);
+  border: 1.5px dashed var(--primary);
+  border-radius: 16px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* Preview Area */
+.preview {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 20px 45px -15px rgba(216, 27, 96, 0.12);
+  padding: 20px 24px 30px;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px dotted var(--border);
+}
+.preview-head h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-pill {
+  background: var(--paper1);
+  border: 1.5px solid var(--border);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--dark);
+  font-weight: 500;
+}
+
+/* A4 Sheet Styling - My Melody Cute Frame */
+.sheet {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 28px;
+  padding: 30px 36px 26px;
+  min-height: 1120px;
+  border-radius: 18px;
+  border: 3px solid var(--border);
+  box-shadow: 0 12px 32px -8px rgba(216, 27, 96, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sheet::after {
+  content: "🎀 ♡ 🍓 ♡ 🎀";
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--secondary);
+  letter-spacing: 6px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.sheet:not(:first-child) {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Decorative Top Banner with My Melody SVG */
+.sheet-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, var(--paper1) 0%, #ffffff 50%, var(--paper2) 100%);
+  border: 2.5px solid var(--primary);
+  border-radius: 22px;
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+/* Polka dot pattern inside banner */
+.sheet-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--primary) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.banner-left {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.melody-mascot {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(216, 27, 96, 0.18));
+}
+.subject-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  margin-bottom: 5px;
+}
+.sheet-banner h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.25;
+}
+.sheet-subtitle {
+  font-size: 13.5px;
+  color: var(--ink);
+  margin: 3px 0 0;
+}
+
+.banner-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.set-badge {
+  background: #ffffff;
+  border: 2px solid var(--primary);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(216, 27, 96, 0.08);
+}
+.level-badge {
+  font-size: 11.5px;
+  color: var(--dark);
+  background: var(--paper1);
+  border: 1.5px solid var(--border);
+  padding: 2px 11px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* Student Info Box */
+.student-bar {
+  display: grid;
+  grid-template-columns: 2.1fr 1.1fr 0.9fr;
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+.info-box {
+  background: #fff9fb;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.info-box strong {
+  color: var(--dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dotted-line {
+  flex: 1;
+  border-bottom: 1.5px dotted var(--primary);
+  height: 16px;
+}
+.score-box {
+  background: var(--paper1);
+  border: 1.5px solid var(--primary);
+  justify-content: center;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Instruction Callout */
+.instruction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-left: 6px solid var(--primary);
+  padding: 9px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.instruction-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--paper1);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Questions Grid */
+.questions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px 15px;
+  flex: 1;
+  align-content: start;
+}
+
+.q {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 14px;
+  min-height: 82px;
+  break-inside: avoid;
+  box-shadow: 0 2px 6px rgba(255, 105, 180, 0.04);
+}
+.q::before {
+  content: "♡";
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-size: 11px;
+  color: var(--secondary);
+}
+.q-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 14px;
+}
+.num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px -2px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+.expr {
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #2d1622;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+.expr sup, .blank sup, .work-line sup, .formula-hint sup,
+.expr sub, .blank sub, .work-line sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* Fraction styling for Calculus */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+  font-size: 0.85em;
+  line-height: 1.1;
+}
+.frac > span:first-child {
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 3px 1px;
+}
+.frac > span:last-child {
+  padding: 1px 3px 0;
+}
+
+/* Answer / Workspace Area */
+.q-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+.ans-label {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.blank {
+  min-width: 155px;
+  height: 25px;
+  border-bottom: 1.5px dotted var(--primary);
+  text-align: center;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--green);
+  padding: 0 10px;
+}
+
+/* Show-Work Mode */
+.questions.work-mode .q {
+  min-height: 126px;
+}
+.work-lines {
+  display: none;
+  margin-top: 8px;
+}
+.questions.work-mode .work-lines {
+  display: block;
+}
+.work-line {
+  min-height: 24px;
+  border-bottom: 1px dashed var(--border);
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 13px;
+  color: #047857;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
+/* Revealed Answer State */
+.show-answers .blank {
+  border-bottom: 0;
+  background: var(--green-bg);
+  border: 1.5px solid #a7f3d0;
+  border-radius: 999px;
+  height: auto;
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 14px;
+}
+
+/* Footer */
+.sheet-footer {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--dark);
+  font-weight: 500;
+}
+.formula-hint {
+  background: var(--paper1);
+  border: 1px solid var(--border);
+  padding: 3px 12px;
+  border-radius: 999px;
+  color: var(--dark);
+  white-space: nowrap;
+}
+
+.saving {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 37, 53, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  body { padding: 14px; }
+  .app { grid-template-columns: 1fr; }
+  .panel { position: static; }
+  .sheet { padding: 24px 20px; min-height: 0; }
+}
+@media (max-width: 600px) {
+  .sheet-banner { flex-direction: column; align-items: flex-start; }
+  .banner-left { flex-direction: column; align-items: flex-start; }
+  .banner-right { align-items: flex-start; flex-direction: row; }
+  .student-bar { grid-template-columns: 1fr; }
+  .questions { grid-template-columns: 1fr; }
+  .sheet-footer { flex-direction: column; align-items: flex-start; }
+}
+@media print {
+  body { padding: 0; background: #ffffff !important; }
+  .app { display: block; max-width: none; }
+  .panel, .preview-head { display: none !important; }
+  .preview { padding: 0; border: 0; box-shadow: none; background: #ffffff; border-radius: 0; }
+  .sheet {
+    border: 2px solid var(--border);
+    box-shadow: none;
+    border-radius: 14px;
+    max-width: none;
+    min-height: 278mm;
+    padding: 8mm 10mm;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .q { break-inside: avoid; }
+  @page { size: A4; margin: 6mm; }
+}
+</style>
+</head>
+<body data-theme="1">
+
+<div class="app">
+  <aside class="panel">
+    <div class="brand-badge">🎀 My Melody Math Worksheet</div>
+    <h1>ใบงานแคลคูลัสเบื้องต้น</h1>
+    <p class="sub">ปรับแต่งรูปแบบโจทย์ ลิมิต อนุพันธ์ และปริพันธ์</p>
+
+    <div class="field">
+      <label for="schoolName">ชื่อรายวิชา / หัวข้อย่อย</label>
+      <input id="schoolName" type="text" value="คณิตศาสตร์เพิ่มเติม • เรื่อง แคลคูลัสเบื้องต้น (Calculus)" placeholder="ระบุชื่อรายวิชาหรือระดับชั้น">
+    </div>
+
+    <div class="field">
+      <label for="mode">หัวข้อแคลคูลัสเบื้องต้น</label>
+      <select id="mode">
+        <option value="limit_poly">1. ลิมิตของฟังก์ชันพหุนาม: lim f(x)</option>
+        <option value="limit_indet">2. ลิมิตในรูปแบบไม่กำหนด (0/0)</option>
+        <option value="deriv_power">3. อนุพันธ์ของฟังก์ชันพหุนาม: f'(x)</option>
+        <option value="integral_indef">4. ปริพันธ์ไม่จำกัดเขต: ∫ f(x) dx</option>
+        <option value="integral_def">5. ปริพันธ์จำกัดเขต: ∫<sub>a</sub><sup>b</sup> f(x) dx</option>
+        <option value="mixed" selected="">แบบผสมทุกหัวข้อ (แนะนำ)</option>
+      </select>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="count">จำนวนข้อ / แผ่น</label>
+        <input id="count" type="number" min="1" max="30" value="10">
+      </div>
+      <div class="field">
+        <label for="sheetCount">จำนวนชุด (สูงสุด 40)</label>
+        <input id="sheetCount" type="number" min="1" max="40" value="1">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="maxNum">ขอบเขตตัวเลขสูงสุด</label>
+        <select id="maxNum">
+          <option value="5">ไม่เกิน 5</option>
+          <option value="9" selected="">ไม่เกิน 9</option>
+          <option value="12">ไม่เกิน 12</option>
+          <option value="15">ไม่เกิน 15</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="level">ระดับความยาก</label>
+        <select id="level">
+          <option value="easy">ง่าย</option>
+          <option value="medium" selected="">ปานกลาง</option>
+          <option value="hard">ยาก</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint" id="levelHint">ปานกลาง: ดีกรี 2–3 ผสมเครื่องหมายบวกลบ ครบทุกหัวข้อ</div>
+
+    <div class="field">
+      <label for="layoutStyle">รูปแบบพื้นที่ตอบของนักเรียน</label>
+      <select id="layoutStyle">
+        <option value="compact" selected="">ช่องเติมคำตอบ (กะทัดรัด)</option>
+        <option value="work">มีบรรทัดแสดงวิธีทำ + ช่องตอบ</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>ธีมสี My Melody</label>
+      <div class="theme-row">
+        <button type="button" data-t="1" class="theme-btn active"><span class="dot" style="background:#ff69b4"></span>เมโลดี้</button>
+        <button type="button" data-t="2" class="theme-btn"><span class="dot" style="background:#f43f5e"></span>สตรอว์ฯ</button>
+        <button type="button" data-t="3" class="theme-btn"><span class="dot" style="background:#a855f7"></span>ลาเวนเดอร์</button>
+        <button type="button" data-t="4" class="theme-btn"><span class="dot" style="background:#fb7185"></span>พีช</button>
+        <button type="button" data-t="5" class="theme-btn"><span class="dot" style="background:#10b981"></span>มินต์</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn generate btn-full" id="new">🎀 สุ่มโจทย์ชุดใหม่</button>
+      <button type="button" class="btn answers btn-full" id="toggle">✓ แสดงเฉลย</button>
+      <button type="button" class="btn print" id="pdf">🖨️ พิมพ์ / PDF</button>
+      <button type="button" class="btn jpg" id="image">🖼️ บันทึก JPG</button>
+    </div>
+
+    <div class="note">
+      <strong>สูตรแคลคูลัสเบื้องต้นที่ใช้:</strong><br>
+      • อนุพันธ์: d/dx (x<sup>n</sup>) = nx<sup>n−1</sup><br>
+      • ปริพันธ์: ∫ x<sup>n</sup> dx = x<sup>n+1</sup>/(n+1) + C<br>
+      • ปริพันธ์จำกัดเขต: ∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)
+    </div>
+  </aside>
+
+  <main class="preview">
+    <div class="preview-head">
+      <h2>🎀 ตัวอย่างใบงานขนาด A4 (ลาย My Melody)</h2>
+      <span class="preview-pill" id="total">1 แผ่น • 10 ข้อต่อแผ่น</span>
+    </div>
+    <div id="sheets">
+    <section class="sheet ">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          
+<svg class="melody-mascot" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- หูซ้ายตั้งตรง -->
+  <path d="M 38 52 C 30 15, 48 6, 54 46 Z" fill="#ff7eb9" stroke="#d81b60" stroke-width="3" stroke-linejoin="round"></path>
+  <path d="M 41 46 C 36 22, 46 16, 49 44 Z" fill="#ffc2d1"></path>
+  <!-- หูขวาพับน่ารัก -->
+  <path d="M 68 46 C 76 12, 96 14, 92 42 C 90 54, 78 56, 74 50 Z" fill="#ff7eb9" stroke="#d81b60" stroke-width="3" stroke-linejoin="round"></path>
+  <!-- ฮู้ดสีชมพูคลุมหัว -->
+  <ellipse cx="60" cy="76" rx="42" ry="34" fill="#ff7eb9" stroke="#d81b60" stroke-width="3"></ellipse>
+  <!-- ใบหน้าสีขาวด้านใน -->
+  <ellipse cx="60" cy="80" rx="29" ry="23" fill="#ffffff" stroke="#d81b60" stroke-width="2.2"></ellipse>
+  <!-- โบว์สีชมพูเข้ม/เหลือง ด้านขวา -->
+  <g transform="translate(82, 44) rotate(15)">
+    <ellipse cx="-9" cy="0" rx="9" ry="7" fill="#ff4081" stroke="#ad1457" stroke-width="2.2"></ellipse>
+    <ellipse cx="9" cy="0" rx="9" ry="7" fill="#ff4081" stroke="#ad1457" stroke-width="2.2"></ellipse>
+    <circle cx="0" cy="0" r="5" fill="#ffd54f" stroke="#ad1457" stroke-width="2"></circle>
+  </g>
+  <!-- ดวงตา -->
+  <ellipse cx="47" cy="78" rx="3.2" ry="4.5" fill="#2d1622"></ellipse>
+  <circle cx="46" cy="76.5" r="1.2" fill="#ffffff"></circle>
+  <ellipse cx="73" cy="78" rx="3.2" ry="4.5" fill="#2d1622"></ellipse>
+  <circle cx="72" cy="76.5" r="1.2" fill="#ffffff"></circle>
+  <!-- จมูกสีเหลือง -->
+  <ellipse cx="60" cy="83" rx="3.5" ry="2.5" fill="#ffd54f" stroke="#d81b60" stroke-width="1.5"></ellipse>
+  <!-- แก้มอมชมพู -->
+  <ellipse cx="41" cy="86" rx="5" ry="3" fill="#ffb6c1" opacity="0.8"></ellipse>
+  <ellipse cx="79" cy="86" rx="5" ry="3" fill="#ffb6c1" opacity="0.8"></ellipse>
+  <!-- ปากยิ้มเล็กๆ -->
+  <path d="M 56 89 Q 60 93 64 89" fill="none" stroke="#2d1622" stroke-width="2" stroke-linecap="round"></path>
+</svg>
+
+          <div>
+            <span class="subject-tag">🎀 ใบงานคณิตศาสตร์ • My Melody</span>
+            <h1>เรื่อง แคลคูลัสเบื้องต้น</h1>
+            <p class="sheet-subtitle">คณิตศาสตร์เพิ่มเติม • เรื่อง แคลคูลัสเบื้องต้น (Calculus)</p>
+          </div>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ 1 / 1</div>
+          <span class="level-badge">♡ ระดับปานกลาง</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / 10</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> จงหาค่าลิมิต อนุพันธ์ และปริพันธ์ของฟังก์ชันในแต่ละข้อต่อไปนี้ให้ถูกต้อง</span>
+      </div>
+
+      <div class="questions ">
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">1</span>
+              <span class="expr">จงหา &nbsp; ∫ (6x<sup>2</sup> − 4x + 3) dx</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">2</span>
+              <span class="expr">จงหา &nbsp; ∫<sub>0</sub><sup>1</sup> (6x<sup>2</sup> + 4x + 1) dx</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">3</span>
+              <span class="expr">lim<sub>x→2</sub> <span class="frac"><span>x<sup>2</sup> − 4</span><span>x − 2</span></span></span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">4</span>
+              <span class="expr">กำหนด f(x) = 3x<sup>3</sup> + 8x<sup>2</sup> − x + 1 &nbsp; จงหา f '(x)</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">5</span>
+              <span class="expr">จงหาค่า &nbsp; lim<sub>x→3</sub> (−4x<sup>2</sup> + 8x − 7)</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">6</span>
+              <span class="expr">จงหา &nbsp; ∫<sub>0</sub><sup>2</sup> (6x<sup>2</sup> + 6x + 3) dx</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">7</span>
+              <span class="expr">lim<sub>x→1</sub> <span class="frac"><span>x<sup>2</sup> − 9x + 8</span><span>x − 1</span></span></span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">8</span>
+              <span class="expr">กำหนด f(x) = 5x<sup>3</sup> − x<sup>2</sup> − 5x − 4 &nbsp; จงหา f '(x)</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">9</span>
+              <span class="expr">จงหา &nbsp; ∫ (6x<sup>2</sup> + 8x − 8) dx</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">10</span>
+              <span class="expr">จงหาค่า &nbsp; lim<sub>x→0</sub> (x<sup>2</sup> − 9x − 7)</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+      </div>
+
+      <footer class="sheet-footer">
+        <span>🎀 ผู้จัดทำ: นายศุภณัฐ เพชรช่วย</span>
+        <span class="formula-hint">โรงเรียนพนมศึกษา ♡ Calculus</span>
+      </footer>
+    </section>
+  </div>
+  </main>
+</div>
+
+<div class="saving" id="saving">กำลังสร้างไฟล์ภาพความละเอียดสูง กรุณารอสักครู่… 🎀</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let worksheets = [], answersVisible = false;
+
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+// SVG ตัวการ์ตูน My Melody น่ารักสำหรับหัวใบงาน
+const MY_MELODY_SVG = `
+<svg class="melody-mascot" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- หูซ้ายตั้งตรง -->
+  <path d="M 38 52 C 30 15, 48 6, 54 46 Z" fill="#ff7eb9" stroke="#d81b60" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 41 46 C 36 22, 46 16, 49 44 Z" fill="#ffc2d1"/>
+  <!-- หูขวาพับน่ารัก -->
+  <path d="M 68 46 C 76 12, 96 14, 92 42 C 90 54, 78 56, 74 50 Z" fill="#ff7eb9" stroke="#d81b60" stroke-width="3" stroke-linejoin="round"/>
+  <!-- ฮู้ดสีชมพูคลุมหัว -->
+  <ellipse cx="60" cy="76" rx="42" ry="34" fill="#ff7eb9" stroke="#d81b60" stroke-width="3"/>
+  <!-- ใบหน้าสีขาวด้านใน -->
+  <ellipse cx="60" cy="80" rx="29" ry="23" fill="#ffffff" stroke="#d81b60" stroke-width="2.2"/>
+  <!-- โบว์สีชมพูเข้ม/เหลือง ด้านขวา -->
+  <g transform="translate(82, 44) rotate(15)">
+    <ellipse cx="-9" cy="0" rx="9" ry="7" fill="#ff4081" stroke="#ad1457" stroke-width="2.2"/>
+    <ellipse cx="9" cy="0" rx="9" ry="7" fill="#ff4081" stroke="#ad1457" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="5" fill="#ffd54f" stroke="#ad1457" stroke-width="2"/>
+  </g>
+  <!-- ดวงตา -->
+  <ellipse cx="47" cy="78" rx="3.2" ry="4.5" fill="#2d1622"/>
+  <circle cx="46" cy="76.5" r="1.2" fill="#ffffff"/>
+  <ellipse cx="73" cy="78" rx="3.2" ry="4.5" fill="#2d1622"/>
+  <circle cx="72" cy="76.5" r="1.2" fill="#ffffff"/>
+  <!-- จมูกสีเหลือง -->
+  <ellipse cx="60" cy="83" rx="3.5" ry="2.5" fill="#ffd54f" stroke="#d81b60" stroke-width="1.5"/>
+  <!-- แก้มอมชมพู -->
+  <ellipse cx="41" cy="86" rx="5" ry="3" fill="#ffb6c1" opacity="0.8"/>
+  <ellipse cx="79" cy="86" rx="5" ry="3" fill="#ffb6c1" opacity="0.8"/>
+  <!-- ปากยิ้มเล็กๆ -->
+  <path d="M 56 89 Q 60 93 64 89" fill="none" stroke="#2d1622" stroke-width="2" stroke-linecap="round"/>
+</svg>
+`;
+
+// จัดรูปพหุนามทั่วไปจาก array ของ { coef, deg }
+function formatPolynomial(terms) {
+  let parts = [];
+  for (const t of terms) {
+    if (t.coef === 0) continue;
+    const absC = Math.abs(t.coef);
+    let varPart = "";
+    if (t.deg === 1) varPart = "x";
+    else if (t.deg > 1) varPart = `x<sup>${t.deg}</sup>`;
+
+    let coefPart = "";
+    if (t.deg === 0) coefPart = `${absC}`;
+    else coefPart = absC === 1 ? "" : `${absC}`;
+
+    const termStr = `${coefPart}${varPart}`;
+    if (parts.length === 0) {
+      parts.push(t.coef < 0 ? `−${termStr}` : termStr);
+    } else {
+      parts.push(t.coef < 0 ? `− ${termStr}` : `+ ${termStr}`);
+    }
+  }
+  return parts.length ? parts.join(" ") : "0";
+}
+
+// 1. ลิมิตของฟังก์ชันพหุนาม: lim_{x -> a} P(x)
+function makeLimitPoly(level, maxNum) {
+  const cap = level === "easy" ? Math.min(maxNum, 5) : Math.min(maxNum, 9);
+  const a = level === "easy" ? rand(1, 3) : rand(-3, 4);
+  const c2 = level === "easy" ? rand(1, 3) : rand(-4, 5) || 2;
+  const c1 = rand(-cap, cap) || 3;
+  const c0 = rand(-cap, cap);
+
+  const terms = level === "hard"
+    ? [{ coef: rand(1, 2), deg: 3 }, { coef: c2, deg: 2 }, { coef: c1, deg: 1 }, { coef: c0, deg: 0 }]
+    : [{ coef: c2, deg: 2 }, { coef: c1, deg: 1 }, { coef: c0, deg: 0 }];
+
+  const polyStr = formatPolynomial(terms);
+  const val = terms.reduce((sum, t) => sum + t.coef * Math.pow(a, t.deg), 0);
+
+  const expr = `จงหาค่า &nbsp; lim<sub>x→${a}</sub> (${polyStr})`;
+  const ans = `${val}`;
+  const explanation = `แทนค่า x = ${a} ลงในพหุนามจะได้คำตอบเท่ากับ ${val}`;
+  return { expr, ans, explanation };
+}
+
+// 2. ลิมิตในรูปแบบไม่กำหนด 0/0
+function makeLimitIndet(level, maxNum) {
+  const cap = Math.min(maxNum, 8);
+  const a = level === "easy" ? rand(1, 4) : (rand(0, 1) ? rand(1, 5) : -rand(1, 5));
+
+  if (level === "easy" || (level === "medium" && rand(0, 1) === 0)) {
+    // ผลต่างกำลังสอง: (x^2 - a^2) / (x - a) เมื่อ x -> a
+    const aSq = a * a;
+    const denomSign = a > 0 ? `− ${a}` : `+ ${Math.abs(a)}`;
+    const expr = `lim<sub>x→${a}</sub> <span class="frac"><span>x<sup>2</sup> − ${aSq}</span><span>x ${denomSign}</span></span>`;
+    const ans = `${2 * a}`;
+    const explanation = `แยกตัวประกอบตัวเศษเป็น (x − ${a})(x + ${a}) ตัดกับตัวส่วน แล้วแทน x = ${a} ได้ ${2 * a}`;
+    return { expr, ans, explanation };
+  } else {
+    // แยกตัวประกอบพหุนาม: (x - a)(x + b) / (x - a)
+    let b = rand(-cap, cap);
+    if (b === 0 || b === -a) b = 2;
+    const coefB = b - a;
+    const coefC = -a * b;
+    const numStr = formatPolynomial([{ coef: 1, deg: 2 }, { coef: coefB, deg: 1 }, { coef: coefC, deg: 0 }]);
+    const denomStr = formatPolynomial([{ coef: 1, deg: 1 }, { coef: -a, deg: 0 }]);
+    const expr = `lim<sub>x→${a}</sub> <span class="frac"><span>${numStr}</span><span>${denomStr}</span></span>`;
+    const ans = `${a + b}`;
+    const factorB = b > 0 ? `(x + ${b})` : `(x − ${Math.abs(b)})`;
+    const explanation = `แยกตัวประกอบเป็น (${denomStr})${factorB} ตัดตัวส่วน แล้วแทน x = ${a} ได้ ${a + b}`;
+    return { expr, ans, explanation };
+  }
+}
+
+// 3. อนุพันธ์ของฟังก์ชันพหุนาม: f'(x)
+function makeDerivPower(level, maxNum) {
+  const cap = Math.min(maxNum, 9);
+  let terms = [];
+  if (level === "easy") {
+    terms = [
+      { coef: rand(2, cap), deg: 2 },
+      { coef: rand(-cap, cap) || 4, deg: 1 },
+      { coef: rand(-cap, cap), deg: 0 }
+    ];
+  } else if (level === "medium") {
+    terms = [
+      { coef: rand(1, 5), deg: 3 },
+      { coef: rand(-cap, cap) || -3, deg: 2 },
+      { coef: rand(-cap, cap) || 5, deg: 1 },
+      { coef: rand(-cap, cap), deg: 0 }
+    ];
+  } else {
+    terms = [
+      { coef: rand(1, 4), deg: 4 },
+      { coef: rand(-5, 5) || -2, deg: 3 },
+      { coef: rand(-cap, cap) || 4, deg: 2 },
+      { coef: rand(-cap, cap) || -6, deg: 1 }
+    ];
+  }
+
+  const derivTerms = terms
+    .filter(t => t.deg > 0)
+    .map(t => ({ coef: t.coef * t.deg, deg: t.deg - 1 }));
+
+  const fStr = formatPolynomial(terms);
+  const ansStr = formatPolynomial(derivTerms);
+
+  const expr = `กำหนด f(x) = ${fStr} &nbsp; จงหา f '(x)`;
+  const ans = ansStr;
+  const explanation = `ใช้สูตร d/dx(x<sup>n</sup>) = nx<sup>n−1</sup> ทีละพจน์ จะได้ ${ansStr}`;
+  return { expr, ans, explanation };
+}
+
+// 4. ปริพันธ์ไม่จำกัดเขต: ∫ f(x) dx (เลือกสัมประสิทธิ์ที่หารลงตัวสวยงาม)
+function makeIntegralIndef(level, maxNum) {
+  const cap = Math.min(maxNum, 8);
+  // เลือกสัมประสิทธิ์ของคำตอบ F(x) ก่อน แล้วดิฟย้อนกลับเป็นโจทย์ f(x) เพื่อให้คำตอบเป็นจำนวนเต็มสวยงาม
+  let F_terms = [];
+  if (level === "easy") {
+    F_terms = [
+      { coef: rand(1, 4), deg: 2 },
+      { coef: rand(-cap, cap) || 3, deg: 1 }
+    ];
+  } else if (level === "medium") {
+    F_terms = [
+      { coef: rand(1, 3), deg: 3 },
+      { coef: rand(-4, 4) || -2, deg: 2 },
+      { coef: rand(-cap, cap) || 5, deg: 1 }
+    ];
+  } else {
+    F_terms = [
+      { coef: rand(1, 2), deg: 4 },
+      { coef: rand(-3, 3) || 2, deg: 3 },
+      { coef: rand(-5, 5) || -3, deg: 2 },
+      { coef: rand(-cap, cap) || 4, deg: 1 }
+    ];
+  }
+
+  const f_terms = F_terms.map(t => ({ coef: t.coef * t.deg, deg: t.deg - 1 }));
+  const fStr = formatPolynomial(f_terms);
+  const FStr = formatPolynomial(F_terms) + " + C";
+
+  const expr = `จงหา &nbsp; ∫ (${fStr}) dx`;
+  const ans = FStr;
+  const explanation = `ใช้สูตร ∫ x<sup>n</sup> dx = x<sup>n+1</sup>/(n+1) + C จะได้ ${FStr}`;
+  return { expr, ans, explanation };
+}
+
+// 5. ปริพันธ์จำกัดเขต: ∫_a^b f(x) dx
+function makeIntegralDef(level, maxNum) {
+  const a = level === "easy" ? 0 : rand(-1, 1);
+  const b = a + rand(1, level === "hard" ? 3 : 2);
+
+  let F_terms = [];
+  if (level === "easy") {
+    F_terms = [
+      { coef: rand(1, 3), deg: 2 },
+      { coef: rand(1, 5), deg: 1 }
+    ];
+  } else {
+    F_terms = [
+      { coef: rand(1, 2), deg: 3 },
+      { coef: rand(-3, 3) || 2, deg: 2 },
+      { coef: rand(-4, 4) || 1, deg: 1 }
+    ];
+  }
+
+  const f_terms = F_terms.map(t => ({ coef: t.coef * t.deg, deg: t.deg - 1 }));
+  const evalF = x => F_terms.reduce((s, t) => s + t.coef * Math.pow(x, t.deg), 0);
+  const valB = evalF(b);
+  const valA = evalF(a);
+  const ansVal = valB - valA;
+
+  const fStr = formatPolynomial(f_terms);
+  const FStr = formatPolynomial(F_terms);
+
+  const expr = `จงหา &nbsp; ∫<sub>${a}</sub><sup>${b}</sup> (${fStr}) dx`;
+  const ans = `${ansVal}`;
+  const explanation = `F(x) = ${FStr} → แทนค่า F(${b}) − F(${a}) = (${valB}) − (${valA}) = ${ansVal}`;
+  return { expr, ans, explanation };
+}
+
+function makeQuestion(kind, level, maxNum) {
+  switch (kind) {
+    case "limit_poly": return makeLimitPoly(level, maxNum);
+    case "limit_indet": return makeLimitIndet(level, maxNum);
+    case "deriv_power": return makeDerivPower(level, maxNum);
+    case "integral_indef": return makeIntegralIndef(level, maxNum);
+    case "integral_def": return makeIntegralDef(level, maxNum);
+    default: return makeDerivPower(level, maxNum);
+  }
+}
+
+function generate() {
+  const count = Math.max(1, Math.min(30, Number($("count").value) || 10));
+  $("count").value = count;
+  // อัปเดตจำนวนชุดสูงสุดเป็น 40 ชุด
+  const sheetCount = Math.max(1, Math.min(40, Number($("sheetCount").value) || 1));
+  $("sheetCount").value = sheetCount;
+
+  const maxNum = Number($("maxNum").value);
+  const level = $("level").value;
+  const mode = $("mode").value;
+
+  const allKinds = ["limit_poly", "limit_indet", "deriv_power", "integral_indef", "integral_def"];
+  const kinds = mode === "mixed" ? allKinds : [mode];
+
+  const globallySeen = new Set();
+  worksheets = [];
+
+  for (let page = 0; page < sheetCount; page++) {
+    const items = [], seen = new Set();
+    let tries = 0;
+    while (items.length < count && tries < count * sheetCount * 160) {
+      tries++;
+      const kind = mode === "mixed" ? kinds[items.length % kinds.length] : kinds[0];
+      const q = makeQuestion(kind, level, maxNum);
+      const key = q.expr.replace(/<[^>]*>/g, "");
+      if (!seen.has(key) && !globallySeen.has(key)) {
+        seen.add(key);
+        globallySeen.add(key);
+        items.push(q);
+      }
+    }
+    let fallback = 0;
+    while (items.length < count && fallback < count * 120) {
+      fallback++;
+      const q = makeQuestion(kinds[rand(0, kinds.length - 1)], level, maxNum);
+      const key = q.expr.replace(/<[^>]*>/g, "");
+      if (!seen.has(key)) {
+        seen.add(key);
+        items.push(q);
+      }
+    }
+    if (mode === "mixed") {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+    }
+    worksheets.push(items);
+  }
+  render();
+}
+
+function render() {
+  const levelNames = { easy: "ระดับง่าย", medium: "ระดับปานกลาง", hard: "ระดับท้าทาย" };
+  const levelText = levelNames[$("level").value];
+  const isWorkMode = $("layoutStyle").value === "work";
+  const subtitle = $("schoolName").value.trim() || "คณิตศาสตร์เพิ่มเติม • เรื่อง แคลคูลัสเบื้องต้น (Calculus)";
+
+  const instructionMap = {
+    limit_poly: "จงหาค่าลิมิตของฟังก์ชันพหุนามในแต่ละข้อต่อไปนี้ให้ถูกต้อง",
+    limit_indet: "จงหาค่าลิมิตของฟังก์ชันในแต่ละข้อต่อไปนี้ (โดยการจัดรูปแยกตัวประกอบ)",
+    deriv_power: "จงหาอนุพันธ์ของฟังก์ชัน f '(x) ในแต่ละข้อต่อไปนี้ให้ถูกต้อง",
+    integral_indef: "จงหาปริพันธ์ไม่จำกัดเขต (อินทิกรัล) ในแต่ละข้อต่อไปนี้ (อย่าลืม + C)",
+    integral_def: "จงหาค่าปริพันธ์จำกัดเขตในแต่ละข้อต่อไปนี้ให้ถูกต้อง",
+    mixed: "จงหาค่าลิมิต อนุพันธ์ และปริพันธ์ของฟังก์ชันในแต่ละข้อต่อไปนี้ให้ถูกต้อง"
+  };
+  const instructionText = instructionMap[$("mode").value] || instructionMap.mixed;
+
+  $("total").textContent = `${worksheets.length} แผ่น • ${$("count").value || 10} ข้อต่อแผ่น`;
+
+  $("sheets").innerHTML = worksheets.map((items, page) => `
+    <section class="sheet ${answersVisible ? "show-answers" : ""}">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          ${MY_MELODY_SVG}
+          <div>
+            <span class="subject-tag">🎀 ใบงานคณิตศาสตร์ • My Melody</span>
+            <h1>เรื่อง แคลคูลัสเบื้องต้น</h1>
+            <p class="sheet-subtitle">${escapeHtml(subtitle)}</p>
+          </div>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ ${page + 1} / ${worksheets.length}</div>
+          <span class="level-badge">♡ ${levelText}</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / ${items.length}</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> ${instructionText}</span>
+      </div>
+
+      <div class="questions ${isWorkMode ? "work-mode" : ""}">
+        ${items.map((q, i) => `
+          <div class="q">
+            <div class="q-top">
+              <span class="num">${i + 1}</span>
+              <span class="expr">${q.expr}</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line">${answersVisible ? "แนวคิด: " + q.explanation : ""}</div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">${answersVisible ? "เฉลย =" : "ตอบ"}</span>
+              <span class="blank">${answersVisible ? q.ans : ""}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <footer class="sheet-footer">
+        <span>🎀 ผู้จัดทำ: นายศุภณัฐ เพชรช่วย</span>
+        <span class="formula-hint">โรงเรียนพนมศึกษา ♡ Calculus</span>
+      </footer>
+    </section>
+  `).join("");
+
+  $("toggle").textContent = answersVisible ? "✕ ซ่อนเฉลย" : "✓ แสดงเฉลย";
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+$("new").addEventListener("click", generate);
+$("toggle").addEventListener("click", () => { answersVisible = !answersVisible; render(); });
+$("pdf").addEventListener("click", () => window.print());
+
+$("image").addEventListener("click", async () => {
+  const overlay = $("saving");
+  overlay.style.display = "flex";
+  try {
+    await document.fonts.ready;
+    const sheets = document.querySelectorAll(".sheet");
+    for (let i = 0; i < sheets.length; i++) {
+      const canvas = await html2canvas(sheets[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/jpeg", 0.96);
+      a.download = `${answersVisible ? "เฉลย" : "ใบงาน"}-แคลคูลัสเบื้องต้น-MyMelody-ชุดที่-${i + 1}.jpg`;
+      a.click();
+      await new Promise(r => setTimeout(r, 250));
+    }
+  } catch (e) {
+    alert("ไม่สามารถสร้างไฟล์ JPG ได้ กรุณาลองใหม่");
+    console.error(e);
+  } finally {
+    overlay.style.display = "none";
+  }
+});
+
+["mode", "count", "sheetCount", "maxNum", "level"].forEach(id => $(id).addEventListener("change", generate));
+["layoutStyle", "schoolName"].forEach(id => $(id).addEventListener("input", render));
+
+$("level").addEventListener("change", () => {
+  $("levelHint").textContent = {
+    easy: "ง่าย: ตัวเลขไม่ใหญ่ เน้นพหุนามดีกรี 2 และคำนวณไม่ซับซ้อน",
+    medium: "ปานกลาง: ดีกรี 2–3 ผสมเครื่องหมายบวกลบ ครบทุกหัวข้อ",
+    hard: "ยาก: ดีกรีสูงขึ้น มีค่าติดลบและลิมิตแบบแยกตัวประกอบซับซ้อน"
+  }[$("level").value];
+});
+
+document.querySelectorAll("[data-t]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.body.dataset.theme = btn.dataset.t;
+    document.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("active", x === btn));
+  });
+});
+
+generate();
+</script>
+
+
+</body></html>
